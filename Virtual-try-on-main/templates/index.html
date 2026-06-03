@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Vogue AI | Premium Jewelry & Accessories</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modern-ui.css') }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Virtual Vogue AI <span>Showroom</span></h1>
+            <p>Handcrafted Luxury • Augmented Reality Try-On</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <ul class="nav-tabs">
+            <li><a href="#" class="nav-link active" data-tab="necklaces">Necklaces</a></li>
+            <li><a href="#" class="nav-link" data-tab="earrings">Earrings</a></li>
+            <li><a href="#" class="nav-link" data-tab="tiaras">Tiaras & Hats</a></li>
+            <li><a href="#" class="nav-link" data-tab="tshirts">Apparel</a></li>
+            <li><a href="#" class="nav-link" data-tab="goggles">Sunglasses</a></li>
+        </ul>
+
+        <!-- Necklaces -->
+        <div id="necklaces" class="tab-content active">
+            <div class="product-grid">
+                <div class="product-card">
+                    <span class="badge-lux">Handcrafted</span>
+                    <img src="/static/images/Necklace11.png" alt="Silver Choker" class="product-image">
+                    <h5 class="product-name">Silver Choker</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(84 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.3,200</span>
+                        <span class="current-price">Rs.2,500</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Necklace11.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Limited Edition</span>
+                    <img src="/static/images/Necklace12.png" alt="Royal Gold Choker" class="product-image">
+                    <h5 class="product-name">Royal Gold Choker</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(112 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.7,500</span>
+                        <span class="current-price">Rs.5,800</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Necklace12.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Statement Piece</span>
+                    <img src="/static/images/Necklace13.png" alt="Emerald Pearl Choker" class="product-image">
+                    <h5 class="product-name">Emerald Pearl Choker</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(95 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.11,000</span>
+                        <span class="current-price">Rs.8,400</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Necklace13.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Classic</span>
+                    <img src="/static/images/Necklace14.png" alt="Elegant Silver Pendant" class="product-image">
+                    <h5 class="product-name">Elegant Silver Pendant</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(64 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.2,500</span>
+                        <span class="current-price">Rs.1,800</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Necklace14.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Royal Heritage</span>
+                    <img src="/static/images/Necklace15.png" alt="Grand Bridal Necklace" class="product-image">
+                    <h5 class="product-name">Grand Bridal Necklace</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(142 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.16,000</span>
+                        <span class="current-price">Rs.12,500</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Necklace15.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Minimalist</span>
+                    <img src="/static/images/Necklace16.png" alt="Classic Gold Chain" class="product-image">
+                    <h5 class="product-name">Classic Gold Chain</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(78 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.4,000</span>
+                        <span class="current-price">Rs.3,200</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Necklace16.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Handcrafted</span>
+                    <img src="/static/images/Necklace17.png" alt="Modern Gold Choker" class="product-image">
+                    <h5 class="product-name">Modern Gold Choker</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(53 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.6,000</span>
+                        <span class="current-price">Rs.4,500</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Necklace17.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Delicate</span>
+                    <img src="/static/images/Necklace18.png" alt="Delicate Gold Chain" class="product-image">
+                    <h5 class="product-name">Delicate Gold Chain</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(41 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.2,800</span>
+                        <span class="current-price">Rs.2,100</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Necklace18.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Boho Chic</span>
+                    <img src="/static/images/Necklace19.png" alt="Beaded Choker" class="product-image">
+                    <h5 class="product-name">Bohemian Beaded Choker</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(37 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.1,900</span>
+                        <span class="current-price">Rs.1,400</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Necklace19.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Earrings -->
+        <div id="earrings" class="tab-content" style="display: none;">
+            <div class="product-grid">
+                <div class="product-card">
+                    <span class="badge-lux">Handcrafted</span>
+                    <img src="/static/images/Earrings21.png" alt="Kundan Gold Jhumkas" class="product-image">
+                    <h5 class="product-name">Kundan Gold Jhumkas</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(91 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.3,800</span>
+                        <span class="current-price">Rs.2,900</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Earrings21.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Diamond Cut</span>
+                    <img src="/static/images/Earrings22.png" alt="Classic Diamond Studs" class="product-image">
+                    <h5 class="product-name">Classic Diamond Studs</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(134 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.8,500</span>
+                        <span class="current-price">Rs.6,800</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Earrings22.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Premium</span>
+                    <img src="/static/images/Earrings23.png" alt="Teardrop Crystal Studs" class="product-image">
+                    <h5 class="product-name">Teardrop Crystal Studs</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(72 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.4,500</span>
+                        <span class="current-price">Rs.3,500</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Earrings23.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Modernist</span>
+                    <img src="/static/images/Earrings24.png" alt="Gold Drop Earrings" class="product-image">
+                    <h5 class="product-name">Gold Drop Earrings</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(58 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.5,400</span>
+                        <span class="current-price">Rs.4,200</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Earrings24.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Lustrous Pearl</span>
+                    <img src="/static/images/Earrings25.png" alt="Elegant Pearl Drops" class="product-image">
+                    <h5 class="product-name">Elegant Pearl Drops</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(83 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.4,200</span>
+                        <span class="current-price">Rs.3,200</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Earrings25.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Geometric</span>
+                    <img src="/static/images/Earrings26.png" alt="Geometric Studs" class="product-image">
+                    <h5 class="product-name">Modern Geometric Studs</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(49 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.2,800</span>
+                        <span class="current-price">Rs.1,950</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Earrings26.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Boho Chic</span>
+                    <img src="/static/images/Earrings27.png" alt="Boho Tassel Earrings" class="product-image">
+                    <h5 class="product-name">Boho Tassel Earrings</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(31 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.2,200</span>
+                        <span class="current-price">Rs.1,500</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Earrings27.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tiaras & Hats -->
+        <div id="tiaras" class="tab-content" style="display: none;">
+            <div class="product-grid">
+                <div class="product-card">
+                    <span class="badge-lux">Bridal Luxury</span>
+                    <img src="/static/images/Tiaras31.png" alt="Crystal Queen Tiara" class="product-image">
+                    <h5 class="product-name">Crystal Queen Tiara</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(104 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.9,500</span>
+                        <span class="current-price">Rs.7,800</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tiaras31.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Handcrafted</span>
+                    <img src="/static/images/Tiaras32.png" alt="Delicate Floral Tiara" class="product-image">
+                    <h5 class="product-name">Delicate Floral Tiara</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(61 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.4,500</span>
+                        <span class="current-price">Rs.3,500</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tiaras32.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Royal</span>
+                    <img src="/static/images/Tiaras33.png" alt="Princess Pearl Tiara" class="product-image">
+                    <h5 class="product-name">Princess Pearl Tiara</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(72 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.6,800</span>
+                        <span class="current-price">Rs.5,400</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tiaras33.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Gilded Laurel</span>
+                    <img src="/static/images/Tiaras34.png" alt="Golden Laurel Crown" class="product-image">
+                    <h5 class="product-name">Golden Laurel Crown</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(88 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.8,000</span>
+                        <span class="current-price">Rs.6,200</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tiaras34.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Sapphire Queen</span>
+                    <img src="/static/images/Tiaras35.png" alt="Royal Sapphire Crown" class="product-image">
+                    <h5 class="product-name">Royal Sapphire Crown</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(51 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.14,500</span>
+                        <span class="current-price">Rs.11,800</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tiaras35.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Summer Chic</span>
+                    <img src="/static/images/Tiaras36.png" alt="Chic Sun Hat" class="product-image">
+                    <h5 class="product-name">Chic Sun Hat</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(95 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.3,500</span>
+                        <span class="current-price">Rs.2,400</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tiaras36.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Classic Style</span>
+                    <img src="/static/images/Tiaras37.png" alt="Classic Fedora Hat" class="product-image">
+                    <h5 class="product-name">Classic Fedora Hat</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(118 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.3,800</span>
+                        <span class="current-price">Rs.2,950</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tiaras37.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Gothic Noir</span>
+                    <img src="/static/images/Tiaras38.png" alt="Gothic Black Tiara" class="product-image">
+                    <h5 class="product-name">Gothic Black Tiara</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(43 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.7,500</span>
+                        <span class="current-price">Rs.5,900</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tiaras38.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Fairy Crown</span>
+                    <img src="/static/images/Tiaras39.png" alt="Bohemian Flower Crown" class="product-image">
+                    <h5 class="product-name">Bohemian Flower Crown</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(77 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.2,900</span>
+                        <span class="current-price">Rs.1,990</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tiaras39.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Apparel -->
+        <div id="tshirts" class="tab-content" style="display: none;">
+            <div class="product-grid">
+                <div class="product-card">
+                    <span class="badge-lux">Summer Bright</span>
+                    <img src="/static/images/Tops41.png" alt="Casual Orange Tee" class="product-image">
+                    <h5 class="product-name">Casual Orange Tee</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(119 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.1,800</span>
+                        <span class="current-price">Rs.1,200</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tops41.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Designer Pink</span>
+                    <img src="/static/images/Tops42.png" alt="Designer Pink Top" class="product-image">
+                    <h5 class="product-name">Designer Pink Top</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(94 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.2,500</span>
+                        <span class="current-price">Rs.1,950</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tops42.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Midnight Black</span>
+                    <img src="/static/images/Tops43.png" alt="Classic Black Shirt" class="product-image">
+                    <h5 class="product-name">Classic Black Shirt</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(142 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.2,900</span>
+                        <span class="current-price">Rs.2,100</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tops43.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Luxe Emerald</span>
+                    <img src="/static/images/Tops44.png" alt="Elegant Emerald Top" class="product-image">
+                    <h5 class="product-name">Elegant Emerald Top</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(81 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.3,500</span>
+                        <span class="current-price">Rs.2,800</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tops44.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Imperial Blue</span>
+                    <img src="/static/images/Tops45.png" alt="Royal Blue Silk Top" class="product-image">
+                    <h5 class="product-name">Royal Blue Silk Top</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(104 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.4,800</span>
+                        <span class="current-price">Rs.3,900</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tops45.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Spring Blossom</span>
+                    <img src="/static/images/Tops46.png" alt="Chic Floral Blouse" class="product-image">
+                    <h5 class="product-name">Chic Floral Blouse</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(67 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.2,800</span>
+                        <span class="current-price">Rs.1,990</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tops46.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Indigo Rugged</span>
+                    <img src="/static/images/Tops47.jpg" alt="Casual Denim Shirt" class="product-image">
+                    <h5 class="product-name">Casual Denim Shirt</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(53 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.3,200</span>
+                        <span class="current-price">Rs.2,400</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tops47.jpg') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Golden Hour</span>
+                    <img src="/static/images/Tops48.png" alt="Golden Sequin Top" class="product-image">
+                    <h5 class="product-name">Golden Sequin Top</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(72 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.4,500</span>
+                        <span class="current-price">Rs.3,600</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tops48.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Preppy Luxe</span>
+                    <img src="/static/images/Tops49.png" alt="Classic White Polo" class="product-image">
+                    <h5 class="product-name">Classic White Polo</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(89 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.2,200</span>
+                        <span class="current-price">Rs.1,650</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Tops49.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sunglasses -->
+        <div id="goggles" class="tab-content" style="display: none;">
+            <div class="product-grid">
+                <div class="product-card">
+                    <span class="badge-lux">Iconic</span>
+                    <img src="/static/images/Sunglasses61.png" alt="Classic Aviators" class="product-image">
+                    <h5 class="product-name">Classic Aviators</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(165 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.4,200</span>
+                        <span class="current-price">Rs.3,200</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Sunglasses61.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Retro Femme</span>
+                    <img src="/static/images/Sunglasses62.png" alt="Cat-Eye Sunglasses" class="product-image">
+                    <h5 class="product-name">Cat-Eye Sunglasses</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(84 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.3,800</span>
+                        <span class="current-price">Rs.2,900</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Sunglasses62.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Retro Vintage</span>
+                    <img src="/static/images/Sunglasses63.png" alt="Retro Round Sunglasses" class="product-image">
+                    <h5 class="product-name">Retro Round Sunglasses</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(72 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.2,900</span>
+                        <span class="current-price">Rs.2,100</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Sunglasses63.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Urban Sharp</span>
+                    <img src="/static/images/Sunglasses64.png" alt="Modern Wayfarers" class="product-image">
+                    <h5 class="product-name">Modern Wayfarers</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(112 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.3,500</span>
+                        <span class="current-price">Rs.2,700</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Sunglasses64.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Performance</span>
+                    <img src="/static/images/Sunglasses65.png" alt="Sporty Wrap Goggles" class="product-image">
+                    <h5 class="product-name">Sporty Wrap Goggles</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">(49 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.4,500</span>
+                        <span class="current-price">Rs.3,400</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Sunglasses65.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Oversized</span>
+                    <img src="/static/images/Sunglasses66.png" alt="Oversized Hexagonal" class="product-image">
+                    <h5 class="product-name">Oversized Hexagonal</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(91 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.5,200</span>
+                        <span class="current-price">Rs.4,100</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Sunglasses66.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Industrial</span>
+                    <img src="/static/images/Sunglasses67.png" alt="Steampunk Goggles" class="product-image">
+                    <h5 class="product-name">Steampunk Goggles</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(37 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.6,800</span>
+                        <span class="current-price">Rs.5,200</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Sunglasses67.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Neon Cyber</span>
+                    <img src="/static/images/Sunglasses68.png" alt="Cyberpunk Neon Visor" class="product-image">
+                    <h5 class="product-name">Cyberpunk Neon Visor</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(64 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.8,500</span>
+                        <span class="current-price">Rs.6,400</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Sunglasses68.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+                <div class="product-card">
+                    <span class="badge-lux">Gold Accent</span>
+                    <img src="/static/images/Sunglasses69.png" alt="Elegant Golden Rimmed" class="product-image">
+                    <h5 class="product-name">Elegant Golden Rimmed</h5>
+                    <div class="rating-container">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(73 reviews)</span>
+                    </div>
+                    <div class="price-container">
+                        <span class="old-price">Rs.5,900</span>
+                        <span class="current-price">Rs.4,500</span>
+                    </div>
+                    <a href="{{ url_for('tryon', file_path='static,images,Sunglasses69.png') }}" class="btn-try">Try on Mirror</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $('.nav-link').click(function(e) {
+                e.preventDefault();
+                $('.nav-link').removeClass('active');
+                $(this).addClass('active');
+                
+                var target = $(this).data('tab');
+                $('.tab-content').hide();
+                $('#' + target).fadeIn(400);
+            });
+        });
+    </script>
+</body>
+</html>
