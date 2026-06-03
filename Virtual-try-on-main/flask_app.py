@@ -33,6 +33,20 @@ def process_frame_upload():
             return jsonify({'error': 'Failed to process frame'}), 500
     else:
         return jsonify({'error': 'No frame processed'}), 500
+
+
+@app.route('/landmarks', methods=['POST'])
+def get_landmarks():
+    file = request.files['frame']
+    filestr = file.read()
+    npimg = np.frombuffer(filestr, np.uint8)
+    frame = cv2.imdecode(npimg, cv2.IMREAD_COLOR)
+
+    result = virtual_trial.get_landmarks_and_pose(frame)
+    if result:
+        return jsonify({'result': result})
+    else:
+        return jsonify({'error': 'No face detected'}), 404
 @app.route('/')
 def index():
     return render_template('index.html')
