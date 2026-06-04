@@ -5,7 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Virtual Vogue AI | Virtual Try-On Studio</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/modern-ui.css') }}">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"></script>
+    <style>
+        .mirror-viewport { position: relative; }
+        #processedFrame { display: block; width: 100%; height: auto; }
+        #threeOverlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+        .mirror-active-overlay { z-index: 4; }
+    </style>
 </head>
 <body>
     <header style="padding: 3rem 0 1.5rem;">
@@ -37,6 +43,7 @@
                         
                         <!-- Main processed image preview -->
                         <img id="processedFrame" alt="Mirror Standby..." src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='480' viewBox='0 0 640 480'><rect width='100%' height='100%' fill='%23111111'/><text x='50%' y='50%' font-family='serif' font-size='20' fill='%23FAF7F2' text-anchor='middle'>Initializing Camera Feed...</text></svg>" />
+                        <canvas id="threeOverlay"></canvas>
                         
                         <!-- Floating Active Item Overlay -->
                         <div id="activeItemOverlay" class="mirror-active-overlay" style="display: none;">
@@ -108,11 +115,11 @@
             <div class="catalog-sidebar">
                 <h3 class="sidebar-title">Select Accessory</h3>
                 
-                <div class="sidebar-tabs">
+                <div class="sidebar-tabs" style="display: flex; flex-wrap: wrap; gap: 0.3rem;">
                     <button class="sidebar-tab-btn active" data-tab="necklaces">Necklaces</button>
                     <button class="sidebar-tab-btn" data-tab="earrings">Earrings</button>
                     <button class="sidebar-tab-btn" data-tab="tiaras">Tiaras</button>
-                    <button class="sidebar-tab-btn" data-tab="tshirts">Apparel</button>
+                    <button class="sidebar-tab-btn" data-tab="apparel">Apparel</button>
                     <button class="sidebar-tab-btn" data-tab="goggles">Sunglasses</button>
                 </div>
 
@@ -124,312 +131,6 @@
         </div>
     </div>
 
-    <script>
-        // Complete catalog dataset mapping to matching images
-        const products = {
-            necklaces: [
-                { id: 'Necklace11', name: 'Silver Choker', price: 'Rs.2,500', path: 'static/images/Necklace11.png' },
-                { id: 'Necklace12', name: 'Royal Gold Choker', price: 'Rs.5,800', path: 'static/images/Necklace12.png' },
-                { id: 'Necklace13', name: 'Emerald Pearl Choker', price: 'Rs.8,400', path: 'static/images/Necklace13.png' },
-                { id: 'Necklace14', name: 'Elegant Silver Pendant', price: 'Rs.1,800', path: 'static/images/Necklace14.png' },
-                { id: 'Necklace15', name: 'Grand Bridal Necklace', price: 'Rs.12,500', path: 'static/images/Necklace15.png' },
-                { id: 'Necklace16', name: 'Classic Gold Chain', price: 'Rs.3,200', path: 'static/images/Necklace16.png' },
-                { id: 'Necklace17', name: 'Modern Gold Choker', price: 'Rs.4,500', path: 'static/images/Necklace17.png' },
-                { id: 'Necklace18', name: 'Delicate Gold Chain', price: 'Rs.2,100', path: 'static/images/Necklace18.png' },
-                { id: 'Necklace19', name: 'Bohemian Beaded Choker', price: 'Rs.1,400', path: 'static/images/Necklace19.png' }
-            ],
-            earrings: [
-                { id: 'Earrings21', name: 'Kundan Gold Jhumkas', price: 'Rs.2,900', path: 'static/images/Earrings21.png' },
-                { id: 'Earrings22', name: 'Classic Diamond Studs', price: 'Rs.6,800', path: 'static/images/Earrings22.png' },
-                { id: 'Earrings23', name: 'Teardrop Crystal Studs', price: 'Rs.3,500', path: 'static/images/Earrings23.png' },
-                { id: 'Earrings24', name: 'Gold Drop Earrings', price: 'Rs.4,200', path: 'static/images/Earrings24.png' },
-                { id: 'Earrings25', name: 'Elegant Pearl Drops', price: 'Rs.3,200', path: 'static/images/Earrings25.png' },
-                { id: 'Earrings26', name: 'Modern Geometric Studs', price: 'Rs.1,950', path: 'static/images/Earrings26.png' },
-                { id: 'Earrings27', name: 'Boho Tassel Earrings', price: 'Rs.1,500', path: 'static/images/Earrings27.png' }
-            ],
-            tiaras: [
-                { id: 'Tiaras31', name: 'Crystal Queen Tiara', price: 'Rs.7,800', path: 'static/images/Tiaras31.png' },
-                { id: 'Tiaras32', name: 'Delicate Floral Tiara', price: 'Rs.3,500', path: 'static/images/Tiaras32.png' },
-                { id: 'Tiaras33', name: 'Princess Pearl Tiara', price: 'Rs.5,400', path: 'static/images/Tiaras33.png' },
-                { id: 'Tiaras34', name: 'Golden Laurel Crown', price: 'Rs.6,200', path: 'static/images/Tiaras34.png' },
-                { id: 'Tiaras35', name: 'Royal Sapphire Crown', price: 'Rs.11,800', path: 'static/images/Tiaras35.png' },
-                { id: 'Tiaras36', name: 'Chic Sun Hat', price: 'Rs.2,400', path: 'static/images/Tiaras36.png' },
-                { id: 'Tiaras37', name: 'Classic Fedora Hat', price: 'Rs.2,950', path: 'static/images/Tiaras37.png' },
-                { id: 'Tiaras38', name: 'Gothic Black Tiara', price: 'Rs.5,900', path: 'static/images/Tiaras38.png' },
-                { id: 'Tiaras39', name: 'Bohemian Flower Crown', price: 'Rs.1,990', path: 'static/images/Tiaras39.png' }
-            ],
-            tshirts: [
-                { id: 'Tops41', name: 'Casual Orange Tee', price: 'Rs.1,200', path: 'static/images/Tops41.png' },
-                { id: 'Tops42', name: 'Designer Pink Top', price: 'Rs.1,950', path: 'static/images/Tops42.png' },
-                { id: 'Tops43', name: 'Classic Black Shirt', price: 'Rs.2,100', path: 'static/images/Tops43.png' },
-                { id: 'Tops44', name: 'Elegant Emerald Top', price: 'Rs.2,800', path: 'static/images/Tops44.png' },
-                { id: 'Tops45', name: 'Royal Blue Silk Top', price: 'Rs.3,900', path: 'static/images/Tops45.png' },
-                { id: 'Tops46', name: 'Chic Floral Blouse', price: 'Rs.1,990', path: 'static/images/Tops46.png' },
-                { id: 'Tops47', name: 'Casual Denim Shirt', price: 'Rs.2,400', path: 'static/images/Tops47.jpg' },
-                { id: 'Tops48', name: 'Golden Sequin Top', price: 'Rs.3,600', path: 'static/images/Tops48.png' },
-                { id: 'Tops49', name: 'Classic White Polo', price: 'Rs.1,650', path: 'static/images/Tops49.png' }
-            ],
-            goggles: [
-                { id: 'Sunglasses61', name: 'Classic Aviators', price: 'Rs.3,200', path: 'static/images/Sunglasses61.png' },
-                { id: 'Sunglasses62', name: 'Cat-Eye Sunglasses', price: 'Rs.2,900', path: 'static/images/Sunglasses62.png' },
-                { id: 'Sunglasses63', name: 'Retro Round Sunglasses', price: 'Rs.2,100', path: 'static/images/Sunglasses63.png' },
-                { id: 'Sunglasses64', name: 'Modern Wayfarers', price: 'Rs.2,700', path: 'static/images/Sunglasses64.png' },
-                { id: 'Sunglasses65', name: 'Sporty Wrap Goggles', price: 'Rs.3,400', path: 'static/images/Sunglasses65.png' },
-                { id: 'Sunglasses66', name: 'Oversized Hexagonal', price: 'Rs.4,100', path: 'static/images/Sunglasses66.png' },
-                { id: 'Sunglasses67', name: 'Steampunk Goggles', price: 'Rs.5,200', path: 'static/images/Sunglasses67.png' },
-                { id: 'Sunglasses68', name: 'Cyberpunk Neon Visor', price: 'Rs.6,400', path: 'static/images/Sunglasses68.png' },
-                { id: 'Sunglasses69', name: 'Elegant Golden Rimmed', price: 'Rs.4,500', path: 'static/images/Sunglasses69.png' }
-            ]
-        };
-
-        const video = document.querySelector("#videoElement");
-        const processedFrame = document.querySelector("#processedFrame");
-        const captureButton = document.querySelector("#captureButton");
-        const downloadButton = document.querySelector("#downloadButton");
-        const clearButton = document.querySelector("#clearButton");
-        const liveModeToggle = document.querySelector("#liveModeToggle");
-        const errorMessage = document.querySelector("#error-message");
-        const statusText = document.querySelector("#statusText");
-        const statusDot = document.querySelector("#statusDot");
-
-        const canvas = document.createElement('canvas');
-        const context = canvas.getContext('2d');
-
-        let currentFilePath = '{{ file_path }}';
-        let currentLipstickColor = 'none';
-        let isRealTime = true;
-        let isProcessing = false;
-
-        // Initialize Camera
-        if (navigator.mediaDevices.getUserMedia) {
-            navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } })
-                .then(function (stream) {
-                    video.srcObject = stream;
-                    errorMessage.textContent = "";
-                    // Give a slight delay for camera to start before capturing the first frame
-                    setTimeout(sendFrame, 1000);
-                })
-                .catch(function (error) {
-                    console.error("Camera access failed", error);
-                    errorMessage.textContent = "Camera access denied. Please grant permissions and reload.";
-                });
-        }
-
-        // Parse and find product name and details
-        const getProductByPath = (path) => {
-            const normalizedPath = path.replace(/,/g, '/');
-            for (const category in products) {
-                const found = products[category].find(p => normalizedPath.includes(p.id));
-                if (found) return found;
-            }
-            return null;
-        };
-
-        // Render Active Product Badge
-        const updateActiveProductUI = () => {
-            if (!currentFilePath) {
-                document.getElementById('activeItemOverlay').style.display = 'none';
-                return;
-            }
-            const activeProduct = getProductByPath(currentFilePath);
-            if (activeProduct) {
-                document.getElementById('activeItemName').textContent = activeProduct.name;
-                document.getElementById('activeItemPrice').textContent = activeProduct.price;
-                document.getElementById('activeItemOverlay').style.display = 'flex';
-            } else {
-                document.getElementById('activeItemOverlay').style.display = 'none';
-            }
-        };
-
-        // Network Frame Processing
-        const sendFrame = () => {
-            if (isProcessing) return;
-            if (video.paused || video.ended || !video.srcObject) return;
-
-            isProcessing = true;
-            document.getElementById('loading').style.display = isRealTime ? 'none' : 'block';
-
-            // Downsample frame size to keep transmission and dlib overlay extremely fast
-            canvas.width = 640;
-            canvas.height = 480;
-            context.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-            canvas.toBlob(blob => {
-                if (!blob) {
-                    isProcessing = false;
-                    return;
-                }
-                const formData = new FormData();
-                formData.append('frame', blob);
-                formData.append('json_data', JSON.stringify({
-                    file_path: currentFilePath,
-                    lipstick_color: currentLipstickColor
-                }));
-
-                fetch('/upload_frame', {
-                    method: 'POST',
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    isProcessing = false;
-                    document.getElementById('loading').style.display = 'none';
-
-                    if (data.image) {
-                        processedFrame.src = 'data:image/jpeg;base64,' + data.image;
-                        errorMessage.textContent = "";
-                        downloadButton.disabled = false;
-                    } else {
-                        // If processing failed, show the raw camera canvas frame instead of showing an error
-                        processedFrame.src = canvas.toDataURL('image/jpeg');
-                        errorMessage.textContent = "Position your face in the mirror.";
-                    }
-
-                    // Continue loop if Live Mode is active
-                    if (isRealTime) {
-                        requestAnimationFrame(sendFrame);
-                    }
-                })
-                .catch((error) => {
-                    isProcessing = false;
-                    document.getElementById('loading').style.display = 'none';
-                    console.error('Frame upload failed', error);
-                    errorMessage.textContent = "Connection lost. Retrying...";
-                    
-                    if (isRealTime) {
-                        setTimeout(sendFrame, 1000);
-                    }
-                });
-            }, 'image/jpeg', 0.65); // Compression to optimize payload size
-        };
-
-        // Render Sidebar Catalog Grid
-        const renderSidebarCategory = (categoryKey) => {
-            const grid = $("#sidebarGrid");
-            grid.empty();
-
-            const items = products[categoryKey] || [];
-            items.forEach(item => {
-                // Determine if this item is currently active
-                const isActive = currentFilePath.includes(item.id);
-                
-                const card = $(`
-                    <div class="sidebar-item-card ${isActive ? 'active' : ''}" data-path="${item.path}">
-                        <img src="/${item.path}" class="sidebar-item-img" alt="${item.name}">
-                        <div class="sidebar-item-name">${item.name}</div>
-                        <div class="sidebar-item-price">${item.price}</div>
-                    </div>
-                `);
-
-                card.click(function() {
-                    $('.sidebar-item-card').removeClass('active');
-                    $(this).addClass('active');
-                    currentFilePath = $(this).data('path');
-                    updateActiveProductUI();
-                    
-                    // Trigger immediate frame capture upon selection change for responsiveness
-                    if (!isRealTime) {
-                        sendFrame();
-                    }
-                });
-
-                grid.append(card);
-            });
-        };
-
-        // Tab Switching Event Handler
-        $('.sidebar-tab-btn').click(function() {
-            $('.sidebar-tab-btn').removeClass('active');
-            $(this).addClass('active');
-            renderSidebarCategory($(this).data('tab'));
-        });
-
-        // Toggle Live AR Mirror Mode
-        liveModeToggle.addEventListener('change', (e) => {
-            isRealTime = e.target.checked;
-            if (isRealTime) {
-                statusText.textContent = "Mirror Live";
-                statusDot.classList.add('active');
-                captureButton.disabled = true;
-                sendFrame();
-            } else {
-                statusText.textContent = "Mirror Paused";
-                statusDot.classList.remove('active');
-                captureButton.disabled = false;
-            }
-        });
-
-        // Capture Manual Snapshot
-        captureButton.addEventListener('click', () => {
-            captureButton.textContent = "Reflecting...";
-            captureButton.disabled = true;
-            sendFrame();
-            setTimeout(() => {
-                captureButton.textContent = "Capture Mirror Look";
-                captureButton.disabled = false;
-            }, 800);
-        });
-
-        // Save Photo Locally
-        downloadButton.addEventListener('click', () => {
-            const link = document.createElement('a');
-            link.href = processedFrame.src;
-            link.download = 'virtual-vogue-ai-tryon.jpg';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        });
-
-        // Clear Accessory
-        clearButton.addEventListener('click', () => {
-            currentFilePath = "";
-            $('.sidebar-item-card').removeClass('active');
-            updateActiveProductUI();
-            
-            // Re-render immediately to reflect no accessory
-            if (!isRealTime) {
-                sendFrame();
-            }
-        });
-
-        // Lipstick Swatch click handler
-        $('.lipstick-shade-btn').click(function() {
-            $('.lipstick-shade-btn').removeClass('active').css('border-color', 'transparent');
-            $(this).addClass('active');
-            
-            // Highlight active lipstick with gold border, none button gets special formatting
-            const shadeColor = $(this).data('color');
-            if (shadeColor === 'none') {
-                $(this).css('border-color', 'var(--gold)');
-            } else {
-                $(this).css('border-color', 'var(--gold)');
-            }
-            
-            currentLipstickColor = shadeColor;
-            
-            // Re-render immediately on selection
-            if (!isRealTime) {
-                sendFrame();
-            }
-        });
-
-        // Initialize view
-        $(document).ready(function() {
-            // Figure out active tab from preloaded accessory category
-            let initialCategory = 'necklaces';
-            for (const cat in products) {
-                if (products[cat].some(p => currentFilePath.includes(p.id))) {
-                    initialCategory = cat;
-                    break;
-                }
-            }
-            
-            $('.sidebar-tab-btn').removeClass('active');
-            $(`.sidebar-tab-btn[data-tab="${initialCategory}"]`).addClass('active');
-            
-            renderSidebarCategory(initialCategory);
-            updateActiveProductUI();
-        });
-    </script>
+    <script src="{{ url_for('static', filename='js/checkout.js') }}"></script>
 </body>
 </html>
